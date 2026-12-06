@@ -1,0 +1,10 @@
+.git
+.github
+.idea
+.vscode
+.DS_Store
+*.log
+target
+artifacts
+frontend
+docs

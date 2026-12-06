@@ -1,0 +1,31 @@
+server:
+  port: ${PORT:8000}
+  address: ${HOST:127.0.0.1}
+  tomcat:
+    threads:
+      max: 64
+  compression:
+    enabled: true
+
+spring:
+  application:
+    name: vachan-auditor
+  main:
+    banner-mode: off
+  mvc:
+    async:
+      request-timeout: -1
+  web:
+    resources:
+      add-mappings: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: false
+
+vachan:
+  policy-path: ${VACHAN_POLICY_PATH:config/policies.yaml}
+  artifact-dir: ${VACHAN_ARTIFACT_DIR:artifacts}
+  sample-calls-path: ${VACHAN_SAMPLE_CALLS_PATH:data/sample_calls.jsonl}
+  hmac-anchor-key: ${VACHAN_HMAC_KEY:yubi-p4-worm-anchor-key}
